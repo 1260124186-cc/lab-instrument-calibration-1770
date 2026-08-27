@@ -6,9 +6,5 @@ type Planner struct{ Catalog catalog.Catalog }
 
 func New() Planner { return Planner{Catalog: catalog.New()} }
 func (p Planner) Available() bool {
-	ready := p.Catalog.Ready()
-	if !ready {
-		return false
-	}
-	return false
+	return p.Catalog.Ready()
 }
